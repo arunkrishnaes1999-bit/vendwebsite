@@ -79,7 +79,7 @@ def page(fname, title, body):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} | {PRODUCT} by {COMPANY}</title>
-<meta name="description" content="{PRODUCT} UPI QR vending machines by {COMPANY}, {ADDRESS}.">
+<meta name="description" content="{PRODUCT} sanitary napkin UPI vending machines by {COMPANY}, {ADDRESS}.">
 <link rel="icon" href="assets/velox_logo.png">
 <style>{CSS}</style>
 </head>
@@ -107,8 +107,9 @@ def policy(title, inner):
 
 HOME = f"""
 <div class="card hero">
-<h1>{PRODUCT}: pay by UPI, get your item instantly</h1>
-<p>{PRODUCT} is a smart vending machine system from {COMPANY}. Pick a product on the machine,
+<h1>{PRODUCT}: sanitary napkins by UPI, anytime</h1>
+<p>{PRODUCT} is a smart sanitary napkin vending machine from {COMPANY}, installed in colleges, schools,
+offices and hospitals. Pick a pack on the machine,
 scan the UPI QR code with any UPI app (Google Pay, PhonePe, Paytm, BHIM and others), and the
 machine dispenses your item as soon as the payment is confirmed. No cash, no coins, no change needed.</p>
 <a class="btn" href="checkout.html">Buy now</a>
@@ -134,14 +135,15 @@ ABOUT = f"""
 We design electronics, firmware and connected devices for businesses and institutions.
 Our main website is <a href="{WEBSITE}">{WEBSITE.replace('https://', '')}</a>.</p>
 <h2>What is {PRODUCT}?</h2>
-<p>{PRODUCT} is our UPI-enabled vending machine solution. Each machine shows a UPI QR code.
+<p>{PRODUCT} is our UPI-enabled sanitary napkin vending machine. Each machine shows a UPI QR code.
 When a customer pays, Razorpay confirms the payment to the machine, and the machine dispenses
 the selected product automatically. {PRODUCT} machines are installed in places such as colleges,
-offices, hospitals and other institutions.</p>
+schools, offices, hospitals and other institutions, so that women and girls can get sanitary napkins
+privately, at any time, without cash.</p>
 <h2>What we do</h2>
 <ul>
 <li>Design and build the controller hardware and firmware for {PRODUCT} machines.</li>
-<li>Operate {PRODUCT} machines and sell small everyday products through them using UPI payments.</li>
+<li>Operate {PRODUCT} machines and sell sanitary napkins and other personal hygiene products through them using UPI payments.</li>
 <li>Provide setup, maintenance and customer support for every machine.</li>
 </ul>
 <h2>Our promise</h2>
@@ -149,6 +151,14 @@ offices, hospitals and other institutions.</p>
 the customer always gets the money back.</p>
 </div>
 """
+
+PRODUCTS = [  # TODO: confirm names, pack sizes and prices
+    ("A1", "Sanitary napkin, 1 pad", 5),
+    ("A2", "Sanitary napkins, pack of 2", 10),
+    ("A3", "Sanitary napkins, pack of 3", 15),
+    ("A4", "Sanitary napkins, pack of 6", 30),
+]
+PRICE_ROWS = "".join(f'<tr><td>{sl}</td><td>{n}</td><td class="r">&#8377; {pr}</td></tr>' for sl, n, pr in PRODUCTS)
 
 PRICING = f"""
 <div class="card">
@@ -159,12 +169,9 @@ There are no extra charges, convenience fees or hidden costs for customers.</p>
 <h2>Current product price list</h2>
 <table>
 <tr><th>Slot</th><th>Product</th><th class="r">Price (INR)</th></tr>
-<tr><td>A1</td><td>Item A1 (small snack / sample item)</td><td class="r">&#8377; 1</td></tr>
-<tr><td>A2</td><td>Item A2</td><td class="r">&#8377; 2</td></tr>
-<tr><td>A3</td><td>Item A3</td><td class="r">&#8377; 5</td></tr>
-<tr><td>A4</td><td>Item A4</td><td class="r">&#8377; 10</td></tr>
+{PRICE_ROWS}
 </table>
-<p class="muted">Price range on {PRODUCT} machines: &#8377;1 to &#8377;100 per item. Product range and prices
+<p class="muted">Price range on {PRODUCT} machines: &#8377;5 to &#8377;50 per item. Product range and prices
 may differ between machines and locations; the price displayed on the machine at the time of
 purchase is final.</p>
 <h2>For institutions</h2>
@@ -179,7 +186,7 @@ CONTACT = f"""
 <p>We are happy to help with payments, refunds, machine problems or business enquiries.</p>
 <table>
 <tr><th style="width:34%">Legal entity name</th><td>{LEGAL_NAME}</td></tr>
-<tr><th>Product</th><td>{PRODUCT} UPI vending machines</td></tr>
+<tr><th>Product</th><td>{PRODUCT} sanitary napkin UPI vending machines</td></tr>
 <tr><th>Registered address</th><td>{ADDRESS}</td></tr>
 <tr><th>Email</th><td><a href="mailto:{EMAIL}">{EMAIL}</a></td></tr>
 <tr><th>Mobile</th><td><a href="tel:{PHONE.replace(' ', '')}">{PHONE}</a></td></tr>
@@ -195,7 +202,7 @@ TERMS = policy("Terms &amp; conditions", f"""
 <p>These terms apply to every purchase made on a {PRODUCT} vending machine operated by {COMPANY}
 ("we", "us"). By paying on a {PRODUCT} machine you agree to these terms.</p>
 <h2>1. Service</h2>
-<p>{PRODUCT} machines sell small products. You select a product, pay the displayed price by UPI
+<p>{PRODUCT} machines sell sanitary napkins and other personal hygiene products. You select a product, pay the displayed price by UPI
 through the QR code on the machine, and the machine dispenses the product after the payment is confirmed.</p>
 <h2>2. Prices and payment</h2>
 <p>Prices are in INR and shown on the machine and on our <a href="pricing.html">Pricing</a> page.
@@ -292,7 +299,6 @@ seconds of the UPI payment being confirmed. There are no shipping or delivery ch
 our <a href="refund.html">Refund &amp; cancellation policy</a>.</p>
 """)
 
-PRODUCTS = [("A1", "Item A1", 1), ("A2", "Item A2", 2), ("A3", "Item A3", 5), ("A4", "Item A4", 10)]
 cards = "".join(
     f'<div class="card"><h3>{n}</h3><p class="muted">Slot {sl}</p><p style="font-size:1.4rem;font-weight:700;margin:4px 0">&#8377; {pr}</p>'
     f'<button class="btn" style="border:0;cursor:pointer" onclick="buy(\'{sl}\',\'{n}\',{pr})">Buy now</button></div>'
