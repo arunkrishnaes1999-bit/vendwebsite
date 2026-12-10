@@ -20,6 +20,7 @@ Alternative: Cloudflare Pages (dash.cloudflare.com > Workers & Pages > Create > 
 - About us: /about.html
 - Contact us: /contact.html
 - Pricing: /pricing.html
+- Checkout flow: /checkout.html
 - Terms & conditions: /terms.html
 - Privacy policy: /privacy.html
 - Refund & cancellation: /refund.html

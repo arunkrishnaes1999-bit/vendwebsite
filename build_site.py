@@ -8,10 +8,11 @@ from html import escape
 
 # ---------------- SETTINGS (edit these) ----------------
 COMPANY = "VELOX Innovations"
+LEGAL_NAME = "VELOX Innovations"   # TODO: exact registered legal entity name (e.g. ... Private Limited)
 PRODUCT = "VENDIGO"
 EMAIL = "info@veloxinnos.com"
 PHONE = "+91 95395 46642"
-ADDRESS = "Kerala, India"          # TODO: put full registered address here
+ADDRESS = "Kerala, India"          # TODO: full registered address
 WEBSITE = "https://veloxinnos.com"
 LAST_UPDATED = "10 December 2026"
 REFUND_DAYS = "5-7 working days"
@@ -23,6 +24,7 @@ PAGES = [
     ("index.html", "Home"),
     ("about.html", "About us"),
     ("pricing.html", "Pricing"),
+    ("checkout.html", "Buy / Checkout"),
     ("contact.html", "Contact us"),
     ("terms.html", "Terms & conditions"),
     ("privacy.html", "Privacy policy"),
@@ -91,7 +93,7 @@ def page(fname, title, body):
 </main>
 <footer><div class="bar">
 <nav>{fnav}</nav>
-<div>&copy; 2026 {COMPANY}. {ADDRESS}. Email <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; Phone <a href="tel:{PHONE.replace(' ', '')}">{PHONE}</a></div>
+<div>&copy; 2026 {LEGAL_NAME}. {ADDRESS}. Email <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; Phone <a href="tel:{PHONE.replace(' ', '')}">{PHONE}</a></div>
 </div></footer>
 </body>
 </html>
@@ -109,7 +111,7 @@ HOME = f"""
 <p>{PRODUCT} is a smart vending machine system from {COMPANY}. Pick a product on the machine,
 scan the UPI QR code with any UPI app (Google Pay, PhonePe, Paytm, BHIM and others), and the
 machine dispenses your item as soon as the payment is confirmed. No cash, no coins, no change needed.</p>
-<a class="btn" href="pricing.html">See prices</a>
+<a class="btn" href="checkout.html">Buy now</a>
 </div>
 <div class="grid">
 <div class="card"><h3>1. Choose</h3><p>Select a product on the machine. The price is shown before you pay.</p></div>
@@ -127,6 +129,7 @@ in {REFUND_DAYS}. See our <a href="refund.html">Refund &amp; cancellation policy
 ABOUT = f"""
 <div class="card">
 <h1>About us</h1>
+<p><b>Legal entity name:</b> {LEGAL_NAME}<br><b>Brand / product:</b> {PRODUCT}<br><b>Registered address:</b> {ADDRESS}<br><b>Email:</b> <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; <b>Mobile:</b> {PHONE}</p>
 <p>{COMPANY} is an embedded systems and hardware design company based in {ADDRESS}.
 We design electronics, firmware and connected devices for businesses and institutions.
 Our main website is <a href="{WEBSITE}">{WEBSITE.replace('https://', '')}</a>.</p>
@@ -149,7 +152,7 @@ the customer always gets the money back.</p>
 
 PRICING = f"""
 <div class="card">
-<h1>Pricing</h1>
+<h1>Pricing</h1><p><a class="btn" href="checkout.html">Buy a product</a></p>
 <p>All prices are in Indian Rupees (INR) and include applicable taxes. The price of each product
 is shown on the machine before payment, and the customer pays exactly that amount through UPI.
 There are no extra charges, convenience fees or hidden costs for customers.</p>
@@ -175,11 +178,11 @@ CONTACT = f"""
 <h1>Contact us</h1>
 <p>We are happy to help with payments, refunds, machine problems or business enquiries.</p>
 <table>
-<tr><th style="width:34%">Business name</th><td>{COMPANY}</td></tr>
+<tr><th style="width:34%">Legal entity name</th><td>{LEGAL_NAME}</td></tr>
 <tr><th>Product</th><td>{PRODUCT} UPI vending machines</td></tr>
-<tr><th>Address</th><td>{ADDRESS}</td></tr>
+<tr><th>Registered address</th><td>{ADDRESS}</td></tr>
 <tr><th>Email</th><td><a href="mailto:{EMAIL}">{EMAIL}</a></td></tr>
-<tr><th>Phone</th><td><a href="tel:{PHONE.replace(' ', '')}">{PHONE}</a></td></tr>
+<tr><th>Mobile</th><td><a href="tel:{PHONE.replace(' ', '')}">{PHONE}</a></td></tr>
 <tr><th>Support hours</th><td>Monday to Saturday, 9:30 AM to 6:00 PM IST</td></tr>
 </table>
 <h2>Reporting a payment problem</h2>
@@ -289,8 +292,43 @@ seconds of the UPI payment being confirmed. There are no shipping or delivery ch
 our <a href="refund.html">Refund &amp; cancellation policy</a>.</p>
 """)
 
+PRODUCTS = [("A1", "Item A1", 1), ("A2", "Item A2", 2), ("A3", "Item A3", 5), ("A4", "Item A4", 10)]
+cards = "".join(
+    f'<div class="card"><h3>{n}</h3><p class="muted">Slot {sl}</p><p style="font-size:1.4rem;font-weight:700;margin:4px 0">&#8377; {pr}</p>'
+    f'<button class="btn" style="border:0;cursor:pointer" onclick="buy(\'{sl}\',\'{n}\',{pr})">Buy now</button></div>'
+    for sl, n, pr in PRODUCTS)
+CHECKOUT = f"""
+<div class="card"><h1>Buy / Checkout</h1>
+<p>{PRODUCT} products are bought at the vending machine and paid with UPI through <b>Razorpay</b>.
+Choose a product below to see the checkout steps and the order summary.</p></div>
+<div class="grid">{cards}</div>
+<div class="card" id="order" style="margin-top:20px;display:none">
+<h2 style="margin-top:0">Order summary</h2>
+<table><tr><th>Product</th><td id="o_name"></td></tr><tr><th>Slot</th><td id="o_slot"></td></tr>
+<tr><th>Amount payable</th><td id="o_amt" style="font-weight:700"></td></tr>
+<tr><th>Payment method</th><td>UPI (Google Pay, PhonePe, Paytm, BHIM, any UPI app) via Razorpay</td></tr></table>
+<h2>Checkout steps</h2>
+<ol>
+<li><b>Select</b> the product on the machine keypad/screen. The machine shows the price.</li>
+<li><b>Scan</b> the Razorpay UPI QR code shown on the machine with any UPI app.</li>
+<li><b>Pay</b> the exact amount shown (<span id="o_amt2"></span>) and enter your UPI PIN in your own app.</li>
+<li><b>Confirmation:</b> Razorpay confirms the payment to the machine within seconds; your UPI app shows the receipt.</li>
+<li><b>Collect</b> your product from the machine.</li>
+</ol>
+<p class="muted">If the payment succeeds but the product is not dispensed, the full amount is refunded within {REFUND_DAYS}
+(see <a href="refund.html">Refund &amp; cancellation</a>). By paying you agree to our <a href="terms.html">Terms</a>
+and <a href="privacy.html">Privacy policy</a>.</p>
+</div>
+<script>
+function buy(slot,name,price){{var o=document.getElementById('order');o.style.display='block';
+document.getElementById('o_name').textContent=name;document.getElementById('o_slot').textContent=slot;
+document.getElementById('o_amt').textContent='\\u20B9 '+price+'.00 (incl. taxes)';document.getElementById('o_amt2').textContent='\\u20B9 '+price;
+o.scrollIntoView({{behavior:'smooth'}});}}
+</script>
+"""
+
 for (fname, title), body in zip(
-    PAGES, [HOME, ABOUT, PRICING, CONTACT, TERMS, PRIVACY, REFUND, SHIPPING]
+    PAGES, [HOME, ABOUT, PRICING, CHECKOUT, CONTACT, TERMS, PRIVACY, REFUND, SHIPPING]
 ):
     page(fname, title, body)
 print("Built", len(PAGES), "pages in", OUT)
