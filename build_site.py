@@ -8,11 +8,11 @@ from html import escape
 
 # ---------------- SETTINGS (edit these) ----------------
 COMPANY = "VELOX Innovations"
-LEGAL_NAME = "VELOX Innovations"   # TODO: exact registered legal entity name (e.g. ... Private Limited)
+LEGAL_NAME = "ERIYAKADAN SALESH KUMAR ARUNKRISHNA"  # as on KYC (proprietor)
 PRODUCT = "VENDIGO"
 EMAIL = "info@veloxinnos.com"
 PHONE = "+91 95395 46642"
-ADDRESS = "Kerala, India"          # TODO: full registered address
+ADDRESS = "Eriyakadan House, Puthur P.O., Thrissur, Kerala 680014, India"
 WEBSITE = "https://veloxinnos.com"
 LAST_UPDATED = "10 December 2026"
 REFUND_DAYS = "5-7 working days"
@@ -130,7 +130,7 @@ in {REFUND_DAYS}. See our <a href="refund.html">Refund &amp; cancellation policy
 ABOUT = f"""
 <div class="card">
 <h1>About us</h1>
-<p><b>Legal entity name:</b> {LEGAL_NAME}<br><b>Brand / product:</b> {PRODUCT}<br><b>Registered address:</b> {ADDRESS}<br><b>Email:</b> <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; <b>Mobile:</b> {PHONE}</p>
+<p><b>Legal entity name:</b> {LEGAL_NAME} (proprietor, trading as {COMPANY})<br><b>Brand / product:</b> {PRODUCT}<br><b>Registered address:</b> {ADDRESS}<br><b>Email:</b> <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; <b>Mobile:</b> {PHONE}</p>
 <p>{COMPANY} is an embedded systems and hardware design company based in {ADDRESS}.
 We design electronics, firmware and connected devices for businesses and institutions.
 Our main website is <a href="{WEBSITE}">{WEBSITE.replace('https://', '')}</a>.</p>
@@ -152,11 +152,8 @@ the customer always gets the money back.</p>
 </div>
 """
 
-PRODUCTS = [  # TODO: confirm names, pack sizes and prices
-    ("A1", "Sanitary napkin, 1 pad", 5),
-    ("A2", "Sanitary napkins, pack of 2", 10),
-    ("A3", "Sanitary napkins, pack of 3", 15),
-    ("A4", "Sanitary napkins, pack of 6", 30),
+PRODUCTS = [  # TODO: confirm price
+    ("A1", "Sanitary napkin (1 pad)", 5),
 ]
 PRICE_ROWS = "".join(f'<tr><td>{sl}</td><td>{n}</td><td class="r">&#8377; {pr}</td></tr>' for sl, n, pr in PRODUCTS)
 
@@ -171,7 +168,7 @@ There are no extra charges, convenience fees or hidden costs for customers.</p>
 <tr><th>Slot</th><th>Product</th><th class="r">Price (INR)</th></tr>
 {PRICE_ROWS}
 </table>
-<p class="muted">Price range on {PRODUCT} machines: &#8377;5 to &#8377;50 per item. Product range and prices
+<p class="muted">Prices are shown on each machine. Prices
 may differ between machines and locations; the price displayed on the machine at the time of
 purchase is final.</p>
 <h2>For institutions</h2>
@@ -185,7 +182,7 @@ CONTACT = f"""
 <h1>Contact us</h1>
 <p>We are happy to help with payments, refunds, machine problems or business enquiries.</p>
 <table>
-<tr><th style="width:34%">Legal entity name</th><td>{LEGAL_NAME}</td></tr>
+<tr><th style="width:34%">Legal entity name</th><td>{LEGAL_NAME}<br><span class="muted">Trading as {COMPANY}</span></td></tr>
 <tr><th>Product</th><td>{PRODUCT} sanitary napkin UPI vending machines</td></tr>
 <tr><th>Registered address</th><td>{ADDRESS}</td></tr>
 <tr><th>Email</th><td><a href="mailto:{EMAIL}">{EMAIL}</a></td></tr>
